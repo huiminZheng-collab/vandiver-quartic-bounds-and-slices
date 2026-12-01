@@ -1,0 +1,22 @@
+RFC 3161 timestamp verification
+
+Authority: DigiCert
+Endpoint: http://timestamp.digicert.com
+UTC time: 2026-12-01T16:39:36+00:00
+Policy OID: 2.16.840.1.114412.7.1
+Serial: 0x7C0BA8C292AC95213096E24002433F77
+Manifest SHA-256: 28d75d9491e7463162529e2ad6e421a97af428b5a2a498e91aa67a50ccdaf79a
+Query SHA-256: 1a2689c48ba3c3c60f85294bc674b7ebf5566ac164c7994c3ce1e6d636ee6099
+Response SHA-256: 671ed0f86bbbd236e26873ef2c2d1b93e2f7adc0504da9e423bc4270c08458f0
+Trust anchor: DigiCert Trusted Root G4
+Root SHA-256 fingerprint: 552f7bdcf1a7af9e6ce672017f4f12abf77240c78e761ac203d1d9d20ac89988
+Published root fingerprints: https://knowledge.digicert.com/general-information/digicert-trusted-root-authority-certificates
+
+Verified: granted response; manifest imprint; query imprint and nonce; CMS signature; certificate chain to the pinned root.
+The TSA signature is independent existence evidence, not an author signature or a correctness certificate.
+
+From the repository root:
+sha256sum -c RELEASE-MANIFEST.sha256
+openssl ts -verify -data RELEASE-MANIFEST.sha256 -in timestamp/RELEASE-MANIFEST.tsr -CAfile timestamp/tsa-root.pem -untrusted timestamp/tsa-intermediate.pem
+openssl ts -verify -queryfile timestamp/RELEASE-MANIFEST.tsq -in timestamp/RELEASE-MANIFEST.tsr -CAfile timestamp/tsa-root.pem -untrusted timestamp/tsa-intermediate.pem
+For historical verification, add -attime 1796143176 to the OpenSSL commands.
